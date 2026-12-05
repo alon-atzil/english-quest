@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#6b55d9"><meta name="description" content="English Quest – משחק ללימוד אנגלית לילדים בעברית">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg">
+<title>English Quest – לומדים אנגלית בכיף</title>
+<style>
+:root{--purple:#6b55d9;--ink:#29234a;--muted:#746f8b;--bg:#f5f3ff;--card:#fff;--green:#1ca879;--line:#e8e3fa}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif}button{font:inherit;cursor:pointer}.app{max-width:760px;margin:auto;padding:16px 16px 40px}.top{display:flex;justify-content:space-between;align-items:center;gap:10px}.brand{display:flex;align-items:center;gap:10px}.fox{font-size:42px}.brand h1{font-size:21px;margin:0}.sub{font-size:12px;color:var(--muted)}.stats{display:flex;gap:7px}.pill{background:white;border:1px solid var(--line);border-radius:30px;padding:8px 11px;font-weight:700;font-size:13px}.hero{background:linear-gradient(120deg,#6b55d9,#9b77eb);color:white;border-radius:22px;padding:20px;margin:17px 0;display:flex;justify-content:space-between;align-items:center;gap:10px}.hero h2{margin:0 0 6px;font-size:22px}.hero p{margin:0;opacity:.9;font-size:14px}.hero .globe{font-size:54px}.progressline{display:flex;justify-content:space-between;font-size:13px;font-weight:700;margin:16px 2px 7px}.progress{height:9px;background:#e6e0f6;border-radius:10px;overflow:hidden}.progress div{height:100%;background:var(--green);width:0;transition:.25s}.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;margin-top:14px;box-shadow:0 5px 20px #3d2b7410}.row{display:flex;justify-content:space-between;align-items:center;gap:10px}.tag{font-size:12px;font-weight:700;background:#f0edff;color:#6651c8;border-radius:20px;padding:7px 10px}.muted{color:var(--muted)}.prompt{text-align:center;padding:18px 4px 15px}.emoji{font-size:56px}.small{font-size:13px;color:var(--muted)}.question{font-size:28px;font-weight:850;margin:7px 0}.choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.choice{background:#fff;border:2px solid var(--line);border-radius:14px;padding:14px 8px;min-height:58px;font-weight:750;color:var(--ink)}.choice.selected{border-color:var(--purple);background:#f3f0ff}.choice.good{border-color:var(--green);background:#e9faf3}.choice.bad{border-color:#e36a69;background:#fff0f0}.mainbtn{border:0;border-radius:14px;background:var(--purple);color:white;font-weight:800;padding:14px;width:100%;margin-top:13px}.mainbtn:disabled{opacity:.4}.feedback{min-height:25px;text-align:center;font-weight:750;margin-top:12px}.categories{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}.cat{border:1px solid var(--line);background:white;border-radius:16px;padding:13px;text-align:right;color:var(--ink);display:flex;align-items:center;gap:10px}.cat .ico{font-size:26px}.cat b{display:block}.cat small{color:var(--muted)}.bottomstats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:14px}.mini{background:white;border:1px solid var(--line);border-radius:15px;text-align:center;padding:12px 4px}.mini strong{display:block;font-size:21px}.mini span{font-size:11px;color:var(--muted)}.hide{display:none!important}.finish{text-align:center;padding:24px 5px}.finish .trophy{font-size:70px}.install{background:#fff8df;border:1px solid #f3e5ae;padding:12px;border-radius:14px;margin-top:14px;font-size:13px;color:#66501b}.foot{text-align:center;color:var(--muted);font-size:11px;margin:20px 0}.speak{border:1px solid #dcd4fa;background:#f5f2ff;color:#5844bd;border-radius:12px;padding:9px 13px;font-weight:800;margin-top:7px}.path{display:flex;align-items:center;justify-content:space-between;gap:12px}.path .mainbtn{width:auto;white-space:nowrap;margin:0}.path-progress{height:8px;background:#e9e4f7;border-radius:9px;overflow:hidden;margin-top:10px}.path-progress div{height:100%;background:var(--green);width:0}.cat .meter{height:5px;background:#eeeaf8;border-radius:8px;margin-top:6px;overflow:hidden}.cat .meter i{display:block;height:100%;background:var(--green)}@media(min-width:600px){.app{padding:24px}.hero{padding:25px}.question{font-size:32px}.choice{font-size:17px}}
+</style>
+</head>
+<body>
+<main class="app">
+<header class="top"><div class="brand"><div class="fox">🦊</div><div><h1>English Quest</h1><div class="sub">המסע שלך לאנגלית!</div></div></div><div class="stats"><span class="pill">🔥 <b id="streak">1</b></span><span class="pill">⭐ <b id="xp">0</b></span></div></header>
+<section class="hero"><div><h2>היי, אלוף האנגלית! 👋</h2><p>לומדים, משחקים ופותחים עולמות חדשים</p></div><div class="globe">🌍</div></section>
+<section class="card" id="path-card">
+ <div class="path"><div><b>🧭 המסלול האישי שלך</b><div class="small" id="path-copy">נבנה לך מסלול לפי התשובות שלך</div></div><button class="mainbtn" id="path-go">למשימה הבאה ←</button></div>
+ <div class="path-progress"><div id="overall-bar"></div></div><div class="small" id="overall-copy" style="margin-top:7px">0 מתוך 10 עולמות בתהליך</div>
+</section>
+<div class="row" style="margin-top:18px"><b>בחרו עולם ללמוד בו</b><span class="small" id="world-count">10 עולמות</span></div>
+<nav class="categories" id="categories"></nav>
+<section class="progressline"><span id="task-label">משימה 1 מתוך 5</span><span id="pct">0%</span></section><div class="progress"><div id="bar"></div></div>
+<section class="card" id="game">
+<div class="row"><span class="tag" id="topic">📚 אוצר מילים</span><span class="small">בחרו את התשובה הנכונה</span></div>
+<div class="prompt"><div class="emoji" id="emoji">🐱</div><div class="small" id="instruction">איך אומרים באנגלית?</div><div class="question" id="question">חתול</div><button class="speak" id="speak" type="button">🔊 הקרא באנגלית</button></div>
+<div class="choices" id="choices"></div><div class="feedback" id="feedback" aria-live="polite"></div>
+<button class="mainbtn" id="next" disabled>בדיקת תשובה</button>
+</section>
+<section class="bottomstats"><div class="mini">⭐<strong id="stars">0</strong><span>כוכבים</span></div><div class="mini">📖<strong id="learned">0</strong><span>מילים/משפטים שנלמדו</span></div><div class="mini">🎯<strong id="accuracy">0%</strong><span>דיוק</span></div></section>
+<div class="install" id="install-note">📲 <b>אפשר להתקין בטאבלט:</b> פתחו את האתר בדפדפן ובחרו בתפריט "הוספה למסך הבית" או "Install app". לאחר התקנה, ניתן לפתוח אותו כאפליקציה.</div>
+<div class="foot">English Quest · לומדים אנגלית צעד אחר צעד 🦊</div>
+</main>
+<script>
+const units=[
+{title:"מילים ראשונות",icon:"🐾",desc:"חיות וחפצים",items:[["חתול","Cat","🐱"],["כלב","Dog","🐶"],["תפוח","Apple","🍎"],["שמש","Sun","☀️"],["בית","House","🏠"],["ספר","Book","📚"],["מים","Water","💧"],["כדור","Ball","⚽"],["פרפר","Butterfly","🦋"],["בננה","Banana","🍌"]]},
+{title:"צבעים",icon:"🎨",desc:"איזה צבע זה?",items:[["אדום","Red","🟥"],["כחול","Blue","🟦"],["צהוב","Yellow","🟨"],["ירוק","Green","🟩"],["כתום","Orange","🟧"],["סגול","Purple","🟪"],["ורוד","Pink","🌸"],["שחור","Black","⬛"],["לבן","White","⬜"],["חום","Brown","🟫"]]},
+{title:"מספרים",icon:"🔢",desc:"סופרים באנגלית",items:[["אחד","One","1️⃣"],["שתיים","Two","2️⃣"],["שלוש","Three","3️⃣"],["ארבע","Four","4️⃣"],["חמש","Five","5️⃣"],["שש","Six","6️⃣"],["שבע","Seven","7️⃣"],["שמונה","Eight","8️⃣"],["תשע","Nine","9️⃣"],["עשר","Ten","🔟"]]},
+{title:"ימי השבוע",icon:"📅",desc:"ימים ושגרה",items:[["יום ראשון","Sunday","☀️"],["יום שני","Monday","🌤️"],["יום שלישי","Tuesday","📘"],["יום רביעי","Wednesday","⭐"],["יום חמישי","Thursday","🎒"],["יום שישי","Friday","🎉"],["יום שבת","Saturday","🌈"]]},
+{title:"חודשי השנה",icon:"🗓️",desc:"12 חודשי השנה",items:[["ינואר","January","❄️"],["פברואר","February","💝"],["מרץ","March","🌱"],["אפריל","April","🌷"],["מאי","May","🌼"],["יוני","June","☀️"],["יולי","July","🏖️"],["אוגוסט","August","🍉"],["ספטמבר","September","🎒"],["אוקטובר","October","🍂"],["נובמבר","November","🌧️"],["דצמבר","December","🎄"]]},
+{title:"שמות גוף במשפטים",icon:"👨‍👩‍👧",desc:"I, you, he, she ועוד",items:[["אני","I","🙋"],["אתה / את","You","👉"],["הוא","He","👦"],["היא","She","👧"],["זה / זאת","It","🐣"],["אנחנו","We","👨‍👩‍👧"],["אתם / אתן","You","👫"],["הם / הן","They","👨‍👩‍👦"]],sentences:[
+["אני אוהב תפוחים.","I like apples.","🍎"],["אתה משחק בכדור.","You play with a ball.","⚽"],["הוא קורא ספר.","He reads a book.","📚"],["היא שרה שיר.","She sings a song.","🎤"],["זה כלב קטן.","It is a small dog.","🐶"],["אנחנו לומדים אנגלית.","We learn English.","🌍"],["אתם חברים טובים.","You are good friends.","🤝"],["הם אוכלים פיצה.","They eat pizza.","🍕"]
+]},
+{title:"משפחה",icon:"🏡",desc:"האנשים הקרובים אלינו",items:[["אמא","Mother","👩"],["אבא","Father","👨"],["אחות","Sister","👧"],["אח","Brother","👦"],["סבתא","Grandmother","👵"],["סבא","Grandfather","👴"]]},
+{title:"אוכל",icon:"🍓",desc:"טעים ללמוד",items:[["לחם","Bread","🍞"],["חלב","Milk","🥛"],["גבינה","Cheese","🧀"],["תות","Strawberry","🍓"],["תפוז","Orange","🍊"],["פיצה","Pizza","🍕"]]},
+{title:"בית ספר",icon:"✏️",desc:"מילים מהכיתה",items:[["עיפרון","Pencil","✏️"],["תיק","Bag","🎒"],["כיסא","Chair","🪑"],["שולחן","Table","🪵"],["מורה","Teacher","🧑‍🏫"],["מחברת","Notebook","📓"]]},
+{title:"משפטים",icon:"💬",desc:"מתחילים לדבר",items:[["שלום","Hello","👋"],["בוקר טוב","Good morning","🌅"],["תודה","Thank you","🙏"],["בבקשה","Please","😊"],["מה שלומך?","How are you?","💬"],["להתראות","Goodbye","👋"]]}
+];
+const STORAGE_KEY="englishQuestProgressV2";
+let saved={};try{saved=JSON.parse(localStorage.getItem(STORAGE_KEY)||"{}")||{}}catch(e){saved={}}
+let stats=saved.stats||{xp:0,stars:0,correct:0,tries:0,learned:[]},progress=saved.progress||{};
+let unit=0,queue=[],idx=0,selected=null,checked=false;
+const $=id=>document.getElementById(id);
+function persist(){try{localStorage.setItem(STORAGE_KEY,JSON.stringify({stats,progress}))}catch(e){}}
+function shuffle(a){return [...a].sort(()=>Math.random()-.5)}
+function unitProgress(i){return progress[i]||{seen:[],correct:[]}}
+function updateDashboard(){
+ $("xp").textContent=stats.xp;$("stars").textContent=stats.stars;$("learned").textContent=(stats.learned||[]).length;
+ $("accuracy").textContent=stats.tries?Math.round(stats.correct/stats.tries*100)+"%":"0%";
+ let done=units.filter((u,i)=>unitProgress(i).correct.length>=Math.min(5,u.items.length)).length;
+ $("overall-bar").style.width=(done/units.length*100)+"%";$("overall-copy").textContent=`${done} מתוך ${units.length} עולמות הושלמו`;
+ units.forEach((u,i)=>{let el=$("cat-"+i);if(!el)return;let p=unitProgress(i),n=p.correct.length;el.querySelector("small").textContent=`${n} מתוך ${Math.min(5,u.items.length)} נלמדו`;el.querySelector(".meter i").style.width=(n/Math.min(5,u.items.length)*100)+"%"});
+ let next=chooseNextUnit();$("path-copy").textContent=`ההמלצה שלנו: ${units[next].title} · נמשיך מהמקום שבו הכי כדאי לתרגל`; $("path-go").onclick=()=>start(next);
+}
+function chooseNextUnit(){
+ let candidates=units.map((u,i)=>({i,n:unitProgress(i).correct.length,max:Math.min(5,u.items.length)})).filter(x=>x.n<x.max);
+ if(!candidates.length)return 0;
+ // Recommend the least-complete unit, with the current learning sequence as tie-breaker.
+ return candidates.sort((a,b)=>(a.n/a.max)-(b.n/b.max)||a.i-b.i)[0].i;
+}
+function makeCategories(){
+ $("categories").innerHTML="";
+ units.forEach((u,i)=>{let b=document.createElement("button");b.className="cat";b.id="cat-"+i;b.innerHTML=`<span class="ico">${u.icon}</span><span style="flex:1"><b>${u.title}</b><small>0 מתוך 5 נלמדו</small><span class="meter"><i style="width:0%"></i></span></span>`;b.onclick=()=>start(i);$("categories").append(b)});
+ $("world-count").textContent=units.length+" עולמות";updateDashboard();
+}
+function start(i){
+ unit=i;let u=units[i];
+ if(i===5){queue=shuffle(u.sentences).slice(0,5).map((s,j)=>({he:s[0],en:s[1],emoji:s[2],key:"sentence-"+u.sentences.indexOf(s)}));}
+ else queue=shuffle(u.items).slice(0,Math.min(5,u.items.length)).map((s,j)=>({he:s[0],en:s[1],emoji:s[2],key:s[1]}));
+ idx=0;render();$("game").scrollIntoView({behavior:"smooth",block:"center"});
+}
+function speak(text){
+ if(!("speechSynthesis" in window)){ $("feedback").textContent="הדפדפן הזה לא תומך בהקראה. נסו Chrome או Safari מעודכנים.";return}
+ window.speechSynthesis.cancel();let utterance=new SpeechSynthesisUtterance(text);utterance.lang="en-US";utterance.rate=.82;utterance.pitch=1;window.speechSynthesis.speak(utterance);
+}
+function render(){
+ selected=null;checked=false;let u=units[unit],item=queue[idx];
+ $("topic").textContent=u.icon+" "+u.title;
+ $("instruction").textContent=unit===5?"קראו את המשפט בעברית ובחרו את המשפט באנגלית:":"איך אומרים באנגלית?";
+ $("emoji").textContent=item.emoji;$("question").textContent=item.he;
+ $("task-label").textContent=`משימה ${idx+1} מתוך ${queue.length}`;$("pct").textContent=Math.round(idx/queue.length*100)+"%";$("bar").style.width=(idx/queue.length*100)+"%";
+ $("feedback").textContent="";$("next").disabled=true;$("next").textContent="בדיקת תשובה";
+ $("speak").onclick=()=>speak(item.en);
+ let source=unit===5?u.sentences.map(x=>x[1]):u.items.map(x=>x[1]);
+ let distract=shuffle(source.filter(x=>x!==item.en)).slice(0,3),opts=shuffle([item.en,...distract]);
+ $("choices").innerHTML="";
+ opts.forEach(word=>{let b=document.createElement("button");b.className="choice";b.textContent=word;b.onclick=()=>{if(checked)return;selected=word;document.querySelectorAll(".choice").forEach(x=>x.classList.remove("selected"));b.classList.add("selected");$("next").disabled=false};$("choices").append(b)});
+}
+function advance(){
+ if(!checked){
+  if(!selected)return;checked=true;stats.tries++;let item=queue[idx],ok=selected===item.en,p=unitProgress(unit);
+  if(!p.seen.includes(item.key))p.seen.push(item.key);
+  if(ok){stats.correct++;stats.xp+=10;stats.stars++;if(!p.correct.includes(item.key))p.correct.push(item.key);if(!stats.learned.includes(item.key))stats.learned.push(item.key)}
+  progress[unit]=p;persist();document.querySelectorAll(".choice").forEach(b=>{if(b.textContent===item.en)b.classList.add("good");else if(b.textContent===selected)b.classList.add("bad");b.disabled=true});
+  $("feedback").textContent=ok?"🎉 מעולה! תשובה נכונה! +10 נקודות":`כמעט! התשובה היא ${item.en}. אפשר ללחוץ על הרמקול ולשמוע אותה.`;$("feedback").style.color=ok?"#1ca879":"#c17b26";
+  $("xp").textContent=stats.xp;$("next").textContent="לשאלה הבאה ←";$("next").disabled=false;updateDashboard();
+ }else{idx++;if(idx>=queue.length)finish();else render()}
+}
+function gameMarkup(){return `<div class="row"><span class="tag" id="topic"></span><span class="small">בחרו את התשובה הנכונה</span></div><div class="prompt"><div class="emoji" id="emoji"></div><div class="small" id="instruction"></div><div class="question" id="question"></div><button class="speak" id="speak" type="button">🔊 הקרא באנגלית</button></div><div class="choices" id="choices"></div><div class="feedback" id="feedback" aria-live="polite"></div><button class="mainbtn" id="next" disabled>בדיקת תשובה</button>`}
+function finish(){
+ $("bar").style.width="100%";$("pct").textContent="100%";$("task-label").textContent="העולם הושלם!";
+ $("game").innerHTML=`<div class="finish"><div class="trophy">🏆</div><h2>כל הכבוד!</h2><p class="muted">סיימתם את עולם ${units[unit].title}</p><div style="font-size:30px;margin:18px">⭐ ${queue.filter(x=>unitProgress(unit).correct.includes(x.key)).length} / ${queue.length}</div><b>ההתקדמות נשמרה במכשיר הזה!</b><button class="mainbtn" id="again">לשחק שוב בעולם הזה</button><button class="mainbtn" style="background:#eeeafc;color:#5140a5" id="choose">בחירת עולם אחר</button></div>`;
+ $("again").onclick=()=>{restoreGame();start(unit)};$("choose").onclick=()=>{restoreGame();$("categories").scrollIntoView({behavior:"smooth"})};
+}
+function restoreGame(){$("game").innerHTML=gameMarkup();$("next").onclick=advance}
+$("next").onclick=advance;makeCategories();start(0);
+if("serviceWorker" in navigator && location.protocol.startsWith("http"))navigator.serviceWorker.register("./sw.js").catch(()=>{});
+let deferred;window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferred=e;$("install-note").innerHTML='📲 <b>התקינו את English Quest:</b> <button id="install-btn" style="text-decoration:underline;font-weight:800">התקנה</button>';$("install-btn").onclick=async()=>{deferred.prompt();await deferred.userChoice;deferred=null}});
+</script>
+</body></html>
